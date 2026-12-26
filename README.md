@@ -1,24 +1,43 @@
 # CaterPro (Server)
 
-Express + MongoDB API for CaterPro, a catering service management platform.
+REST API for CaterPro, a catering service management platform where customers book catering packages, managers run events and an administrator manages the platform.
 
-**Live URL:** _add after deployment_ · **Client repo:** _add link_
+## Links
 
-## Features
-- Verifies BetterAuth JWTs through the client's JWKS; role and status read from the database
-- Server-side booking totals, strict status workflow, soft delete
-- Aggregation pipelines for dashboard analytics
-- SSLCommerz with server-side validation and one successful payment per booking
-- Gemini assistant limited to real package data
+| | |
+|---|---|
+| Live API | https://caterpro-server-ruddy.vercel.app/ |
+| Live website | https://caterpro-client-xi.vercel.app/ |
+| Server repository | https://github.com/Ummeaymanwebdev/caterpro-server |
+| Client repository | https://github.com/Ummeaymanwebdev/caterpro-client |
 
-## Packages
-express, mongodb, jose, zod, cors
+## Key features
 
-## Run
-`npm install`, copy `.env.example` to `.env`, then `npm run dev`.
+- JWT verification using BetterAuth keys, with role and account status read from the database
+- Role based authorization for Customer, Catering Manager and Admin
+- Package CRUD with search, filtering, sorting and pagination
+- Booking totals calculated on the server and a strict event status workflow
+- SSLCommerz payment with server side validation and protection against duplicate payments
+- Dashboard analytics with MongoDB aggregation pipelines
+- In-app notifications, reviews and partner applications
+- AI catering assistant (Gemini) limited to real package data
 
-## Deploy (Vercel)
-Add the variables from `.env.example`. `SERVER_URL` is this deployment's URL; `CLIENT_URL` must match the client's `BETTER_AUTH_URL`.
+## NPM packages
 
-## Note
-Refunds are issued in the SSLCommerz merchant panel; the admin then records them in CaterPro.
+| Package | Use |
+|---|---|
+| express | API server |
+| mongodb | Database driver |
+| jose | JWT verification |
+| zod | Input validation |
+| cors | Cross origin access for the client |
+
+## Run locally
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in the values.
+3. `npm run dev` (runs on http://localhost:5000)
+
+## Environment variables
+
+`PORT`, `MONGODB_URI`, `DB_NAME`, `CLIENT_URL`, `SERVER_URL`, `SSL_STORE_ID`, `SSL_STORE_PASSWORD`, `SSL_IS_LIVE`, `GEMINI_API_KEY`, `GEMINI_MODEL`
